@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gastronomía Extremeña — Extremadura</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa726 25%, #ffeb3b 50%, #4caf50 75%, #2196f3 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            padding: 30px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 L0,100 Z" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/></svg>');
+            background-size: 20px 20px;
+            z-index: -1;
+        }
+        
+        .card {
+            max-width: 900px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            color: #333;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.5s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #ffa726, #ffeb3b, #4caf50, #2196f3);
+        }
+        
+        h1 {
+            color: #7a4ea6;
+            margin-bottom: 5px;
+            font-size: 2.5rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sub {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 300;
+        }
+        
+        .hero-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 25px 0;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .hero-container:hover .hero {
+            transform: scale(1.05);
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: white;
+        }
+        
+        section {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        section:hover {
+            transform: translateX(5px);
+        }
+        
+        h3 {
+            color: #7a4ea6;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        h3::before {
+            content: '';
+            display: inline-block;
+            width: 10px;
+            height: 30px;
+            background: #7a4ea6;
+            margin-right: 10px;
+            border-radius: 5px;
+        }
+        
+        a.back {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 30px;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #7a4ea6, #5a2d8a);
+            color: #fff;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(122, 78, 166, 0.4);
+        }
+        
+        a.back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(122, 78, 166, 0.6);
+            background: linear-gradient(135deg, #5a2d8a, #7a4ea6);
+        }
+        
+        ul {
+            padding-left: 20px;
+            list-style-type: none;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        li::before {
+            content: '🐖';
+            position: absolute;
+            left: 0;
+        }
+        
+        .image-gallery {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .image-gallery img {
+            width: 32%;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .image-gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .fun-fact {
+            background: linear-gradient(135deg, #f0e6ff, #e1d0ff);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-left: 5px solid #7a4ea6;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .fun-fact::before {
+            content: '💡';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2rem;
+            opacity: 0.2;
+        }
+        
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        .dishes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .dish-card {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .dish-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .dish-card h4 {
+            color: #7a4ea6;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .dish-card h4::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #7a4ea6;
+            margin-right: 8px;
+            border-radius: 50%;
+        }
+        
+        .extremadura-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .extremadura-gallery img {
+            width: 100%;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .extremadura-gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-1000px) rotate(720deg); }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .image-gallery {
+                flex-direction: column;
+            }
+            
+            .image-gallery img {
+                width: 100%;
+            }
+            
+            .hero-container {
+                height: 250px;
+            }
+            
+            .dishes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .extremadura-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-element" style="width: 50px; height: 50px; top: 10%; left: 5%; animation-delay: 0s;"></div>
+        <div class="floating-element" style="width: 30px; height: 30px; top: 20%; left: 80%; animation-delay: 2s;"></div>
+        <div class="floating-element" style="width: 70px; height: 70px; top: 50%; left: 10%; animation-delay: 4s;"></div>
+        <div class="floating-element" style="width: 40px; height: 40px; top: 70%; left: 70%; animation-delay: 6s;"></div>
+        <div class="floating-element" style="width: 60px; height: 60px; top: 30%; left: 60%; animation-delay: 8s;"></div>
+    </div>
+    
+    <div class="card">
+        <h1>🐖 Gastronomía Extremeña</h1>
+        <div class="sub">Extremadura — Tierra del cerdo ibérico</div>
+        
+        <div class="hero-container">
+            <img class="hero" src="https://i.blogs.es/275aef/zorongollo/650_1200.jpg" alt="Cocina Extremeña">
+            <div class="hero-overlay">
+                <h2>Sabores de la Dehesa Extremeña</h2>
+            </div>
+        </div>
+
+        <section>
+            <h3>🌳 Historia culinaria de Extremadura</h3>
+            <p>La gastronomía extremeña se centra en los productos derivados del cerdo, el aceite de oliva y las verduras, con influencias romanas y árabes. La dehesa extremeña, ecosistema único donde conviven encinas, alcornoques y ganado, es el origen de algunos de los productos más exclusivos de España.</p>
+            <p>El jamón curado y otros productos derivados del cerdo evolucionaron a lo largo de generaciones de agricultores que perfeccionaron las técnicas de crianza y curación.</p>
+        </section>
+
+        <section>
+            <h3>🥓 Jamón Ibérico de Bellota - El Oro Negro</h3>
+            <p>El Jamón Ibérico de Bellota es el producto estrella de Extremadura. Procedente de cerdos criados en libertad en la dehesa extremeña, estos animales se alimentan de bellotas durante la montanera, lo que confiere al jamón su sabor y textura únicos.</p>
+            
+            <div class="extremadura-gallery">
+                <img src="https://assets.digitalcontent.marksandspencer.app/image/upload/w_2560,q_auto,c_fill,f_auto/f1eb69485d261b0d71297d3b7a617ce6.jpg" alt="Jamón Ibérico de Bellota">
+                
+            </div>
+            
+            <div class="fun-fact">
+                <strong>Dato de interés:</strong> Extremadura produce algunos de los mejores jamones ibéricos, a menudo llamados «oro negro» por su exquisito sabor y excelente relación calidad-precio.
+            </div>
+        </section>
+
+        <section>
+            <h3>🍽️ Platos emblemáticos de Extremadura</h3>
+            <div class="dishes-grid">
+                <div class="dish-card">
+                    <h4>Migas Extremeñas</h4>
+                    <p>Pan desmigado frito con ajo, pimentón y torreznos. Plato humilde que demuestra la creatividad de la cocina tradicional para aprovechar los recursos disponibles.</p>
+                </div>
+                
+                <div class="dish-card">
+                    <h4>Torta del Casar</h4>
+                    <p>Queso de oveja cremoso con Denominación de Origen. La Torta del Casar es un queso cremoso de leche de oveja con un sabor característico y textura untuosa única.</p>
+                </div>
+                
+                <div class="dish-card">
+                    <h4>Caldereta de Cordero</h4>
+                    <p>Guiso de cordero con pimentón y hierbas aromáticas. Plato contundente que refleja las tradiciones pastoriles de la región.</p>
+                </div>
+                
+                <div class="dish-card">
+                    <h4>Zorongollo</h4>
+                    <p>Ensalada tradicional de pimientos asados, tomate y ajo. Refrescante y sabrosa, perfecta para los calurosos veranos extremeños.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h3>🧀 Quesos extremeños</h3>
+            <p>Extremadura es tierra de excelentes quesos, siendo la Torta del Casar el más conocido internacionalmente. Sin embargo, la región cuenta con otras variedades igualmente destacadas:</p>
+            <ul>
+                <li><strong>Torta del Casar:</strong> Queso cremoso de leche de oveja</li>
+                <li><strong>Queso de la Serena:</strong> Similar a la Torta del Casar pero con características propias</li>
+                <li><strong>Queso Ibores:</strong> Queso de cabra con pimentón</li>
+                <li><strong>Queso de Los Pedroches:</strong> Queso de oveja con textura firme</li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>🌿 Ingredientes principales</h3>
+            <ul>
+                <li><strong>Jamón ibérico de bellota:</strong> Producto estrella de la región</li>
+                <li><strong>Cerdo negro ibérico:</strong> Raza autóctona de la dehesa</li>
+                <li><strong>Ajo:</strong> Fundamental en la cocina extremeña</li>
+                <li><strong>Pimentón ahumado:</strong> Especia característica</li>
+                <li><strong>Aceite de oliva virgen extra:</strong> De las olivas extremeñas</li>
+                <li><strong>Leche de oveja:</strong> Para quesos artesanales</li>
+                <li><strong>Cordero:</strong> Para calderetas y asados</li>
+                <li><strong>Verduras de la huerta:</strong> Tomates, pimientos, ajos</li>
+                <li><strong>Bellotas:</strong> Alimento del cerdo ibérico</li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>🍷 Productos de la tierra</h3>
+            <p>Extremadura no solo destaca por sus productos del cerdo ibérico, sino también por otros productos de calidad:</p>
+            <div class="dishes-grid">
+                <div class="dish-card">
+                    <h4>Vinos de la Tierra</h4>
+                    <p>Extremadura cuenta con vinos de gran personalidad, especialmente de las comarcas de Ribera del Guadiana y Cañamero.</p>
+                </div>
+                
+                <div class="dish-card">
+                    <h4>Dulces Tradicionales</h4>
+                    <p>Perrunillas, pestiños y hornazos son algunos de los dulces que endulzan las fiestas y celebraciones extremeñas.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h3>🏞️ La Dehesa Extremeña</h3>
+            <p>La dehesa es un ecosistema único que combina el bosque mediterráneo con la actividad ganadera. Este entorno es fundamental para la producción del cerdo ibérico, ya que proporciona las bellotas que constituyen la base de su alimentación durante la montanera (octubre a febrero).</p>
+            
+            <div class="extremadura-gallery">
+                <img src="data:image/jpeg;base64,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" alt="Dehesa Extremeña">
+    
+            </div>
+        </section>
+
+        <section>
+            <h3>📸 Fotos de la gastronomía extremeña</h3>
+            <div class="image-gallery">
+                
+                <img src="https://cocina-casera.com/wp-content/uploads/2016/02/migas-extremenas.jpeg" alt="Migas Extremeñas">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4Hg0ejxF8Cdzh04Vt8Di0rj8rT2YBUQzmRA&s" alt="Torta del Casar">
+            </div>
+        </section>
+
+        <a class="back" href="spain-map.html">⬅️ Volver al mapa</a>
+    </div>
+</body>
+</html>

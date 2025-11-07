@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Mapa Gastronómico de España — Índice</title>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57, #ff9ff3, #54a0ff);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    margin: 0;
+    text-align: center;
+    color: #222;
+    min-height: 100vh;
+  }
+  
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  header {
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(5px);
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  
+  header h1 {
+    color: #7a4ea6;
+    margin: 0;
+    font-size: 2.5rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+  }
+  
+  .wrap {
+    max-width: 1100px;
+    margin: 18px auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  }
+  
+  .map-container {
+    position: relative;
+    display: inline-block;
+    width: 960px;
+    max-width: 96%;
+  }
+  
+  .map-container img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+  
+  .dot {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(255, 0, 0, 0.9);
+    border: 2px solid #fff;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+    transition: all 0.3s ease;
+  }
+  
+  .dot:hover {
+    transform: translate(-50%, -50%) scale(1.15);
+    background: rgba(220, 20, 60, 0.9);
+    box-shadow: 0 10px 25px rgba(220, 20, 60, 0.3);
+  }
+  
+  .caption {
+    color: #666;
+    font-size: 0.95rem;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mapa Gastronómico de España</h1>
+  <div class="caption">Haz clic en el punto rojo para abrir la ficha completa del plato (página separada).</div>
+</header>
+
+<div class="wrap">
+  <div class="map-container">
+    <img src="spain-map.png" alt="Mapa de España">
+    
+    <a href="madrid.html" class="dot" style="left:44%; top:40%;" title="Madrid"></a>
+    <a href="sevilla.html" class="dot" style="left:36%; top:74%;" title="Sevilla (Andalucía)"></a>
+    <a href="valencia.html" class="dot" style="left:63%; top:47%;" title="Valencia"></a>
+    <a href="barcelona.html" class="dot" style="left:80%; top:30%;" title="Barcelona (Cataluña)"></a>
+    <a href="zaragoza.html" class="dot" style="left:60%; top:39%;" title="Zaragoza (Aragón)"></a>
+    <a href="galicia.html" class="dot" style="left:15%; top:15%;" title="Santiago de Compostela (Galicia)"></a>
+    <a href="murcia.html" class="dot" style="left:58%; top:65%;" title="Murcia"></a>
+    <a href="bilboa.html" class="dot" style="left:50%; top:12%;" title="Bilbao (País Vasco)"></a>
+    <a href="asturias.html" class="dot" style="left:27%; top:9%;" title="Asturias"></a>
+    <a href="canarias.html" class="dot" style="left:80%; top:95%;" title="Canarias"></a>
+    <a href="baleares.html" class="dot" style="left:90%; top:50%;" title="Islas Baleares"></a>
+    <a href="extremadura.html" class="dot" style="left:30%; top:55%;" title="Extremadura"></a>
+    <a href="cantabria.html" class="dot" style="left:40%; top:10%;" title="Cantabria"></a>
+    <a href="castilla-mancha.html" class="dot" style="left:45%; top:50%;" title="Castilla-La Mancha"></a>
+  </div>
+</div>
+</body>
+</html>

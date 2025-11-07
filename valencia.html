@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Paella Valenciana — Valencia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa726 25%, #ffeb3b 50%, #4caf50 75%, #2196f3 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            padding: 30px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 L0,100 Z" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/></svg>');
+            background-size: 20px 20px;
+            z-index: -1;
+        }
+        
+        .card {
+            max-width: 900px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            color: #333;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.5s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #ffa726, #ffeb3b, #4caf50, #2196f3);
+        }
+        
+        h1 {
+            color: #7a4ea6;
+            margin-bottom: 5px;
+            font-size: 2.5rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sub {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 300;
+        }
+        
+        .hero-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 25px 0;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .hero-container:hover .hero {
+            transform: scale(1.05);
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: white;
+        }
+        
+        section {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        section:hover {
+            transform: translateX(5px);
+        }
+        
+        h3 {
+            color: #7a4ea6;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        h3::before {
+            content: '';
+            display: inline-block;
+            width: 10px;
+            height: 30px;
+            background: #7a4ea6;
+            margin-right: 10px;
+            border-radius: 5px;
+        }
+        
+        a.back {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 30px;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #7a4ea6, #5a2d8a);
+            color: #fff;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(122, 78, 166, 0.4);
+        }
+        
+        a.back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(122, 78, 166, 0.6);
+            background: linear-gradient(135deg, #5a2d8a, #7a4ea6);
+        }
+        
+        ul {
+            padding-left: 20px;
+            list-style-type: none;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        li::before {
+            content: '🍚';
+            position: absolute;
+            left: 0;
+        }
+        
+        .image-gallery {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .image-gallery img {
+            width: 32%;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .image-gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .fun-fact {
+            background: linear-gradient(135deg, #f0e6ff, #e1d0ff);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-left: 5px solid #7a4ea6;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .fun-fact::before {
+            content: '💡';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2rem;
+            opacity: 0.2;
+        }
+        
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-1000px) rotate(720deg); }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .image-gallery {
+                flex-direction: column;
+            }
+            
+            .image-gallery img {
+                width: 100%;
+            }
+            
+            .hero-container {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-element" style="width: 50px; height: 50px; top: 10%; left: 5%; animation-delay: 0s;"></div>
+        <div class="floating-element" style="width: 30px; height: 30px; top: 20%; left: 80%; animation-delay: 2s;"></div>
+        <div class="floating-element" style="width: 70px; height: 70px; top: 50%; left: 10%; animation-delay: 4s;"></div>
+        <div class="floating-element" style="width: 40px; height: 40px; top: 70%; left: 70%; animation-delay: 6s;"></div>
+        <div class="floating-element" style="width: 60px; height: 60px; top: 30%; left: 60%; animation-delay: 8s;"></div>
+    </div>
+    
+    <div class="card">
+        <h1>🍚 Paella Valenciana</h1>
+        <div class="sub">Valencia — Emblema de arroz</div>
+        
+        <div class="hero-container">
+            <img class="hero" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxPor1rAAKwYe86o-1kXQDtdvFINJIZ_rBgA&s" alt="Paella Valenciana">
+            <div class="hero-overlay">
+                <h2>El plato más icónico de la cocina española</h2>
+            </div>
+        </div>
+
+        <section>
+            <h3>🕰️ Historia y origen</h3>
+            <p>La paella se originó en el Parque Natural de la Albufera, cerca de Valencia, alrededor de los siglos XV o XVI. Nacida en la huerta valenciana como comida campesina, con registros desde los siglos XVI-XVII. La palabra 'paella' viene del recipiente donde se cocina.</p>
+        </section>
+
+        <section>
+            <h3>👨‍🍳 Quién lo creó y su evolución</h3>
+            <p>Creación colectiva de la comarca de la Albufera; las recetas se transmitieron por comunidades de agricultores. La paella se cocina al aire libre, sobre fuego abierto, en una paellera. La paella valenciana tradicional incluye arroz (variedad Bomba), pollo, conejo, habas, judías verdes, tomates, aceite de oliva, azafrán, sal y agua, sin marisco.</p>
+            <p>Evolucionó a partir de las tradiciones culinarias de los agricultores de arroz de la región. La paella tradicional usa pollo, conejo y verduras; otras variantes modernas incluyeron marisco.</p>
+        </section>
+
+        <section>
+            <h3>🍅 Ingredientes principales</h3>
+            <ul>
+                <li>Arroz bomba</li>
+                <li>Pollo y conejo</li>
+                <li>Judías verdes</li>
+                <li>Garrofón</li>
+                <li>Azafrán</li>
+                <li>Tomates</li>
+                <li>Aceite de oliva</li>
+                <li>Sal y agua</li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>🔥 Preparación</h3>
+            <p>Sofreír carnes y verduras, añadir arroz y caldo caliente, cocinar sin remover hasta que el arroz absorba el líquido; obtener 'socarrat' si se busca capa tostada en el fondo.</p>
+            <p>La paella se cocina al aire libre, sobre fuego abierto, en una paellera. Carne (como conejo o pollo) y, a veces, caracoles, cocinados sobre fuego abierto en una paellera.</p>
+        </section>
+
+        <section>
+            <h3>🥤 Horchata Valenciana</h3>
+            <p>La horchata es una bebida tradicional valenciana elaborada con chufa, con orígenes que se remontan al antiguo Egipto. Los árabes introdujeron el cultivo de la chufa en Valencia durante su dominio, y la horchata se popularizó en la región, especialmente en Alboraya.</p>
+            <p>La horchata no contiene lactosa ni gluten y tiene beneficios para la salud; aún se prepara mediante métodos tradicionales.</p>
+            
+            <div class="fun-fact">
+                <strong>Dato curioso:</strong> La leyenda cuenta que el rey Jaime I la llamó «oro» tras probarla.
+            </div>
+        </section>
+
+        <section>
+            <h3>📸 Fotos</h3>
+            <div class="image-gallery">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzvni7yqmmVriZC9LC9Tn7NUdB7Mm5kTxAmw&s" alt="TIEMPOS ANTIGUOS">
+                <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMTEhUTExMWFRUVGBoYGBgYGB0YIBgYGBoXGBoXGBcdICggGh0lHRgXITEhJSkrLi4uFx8zODMtNygtLisBCgoKDg0OGxAQGy0lHyYtLS4tLS8tLS0rLS0tLS0tLS0rLS0tLS8tLSstLS0tLSstLS0vLS0tLS0tLS0tLS0tLf/AABEIALcBEwMBIgACEQEDEQH/xAAbAAABBQEBAAAAAAAAAAAAAAAFAAIDBAYHAf/EAEUQAAIBAgQDBgIIAwUHBAMAAAECEQADBBIhMQVBUQYTImFxgTKRFEJSobHB0fAHI+EkM2KC8RUWQ1NykrKDosLSNFST/8QAGgEAAgMBAQAAAAAAAAAAAAAAAAMBAgQFBv/EACwRAAICAQQBAgUDBQAAAAAAAAABAhEDBBIhMUETUQUicYGhI2GxFDJC0eH/2gAMAwEAAhEDEQA/ANk/SpVbTWozEVMNRVgPUBmetTKKba213qUCgBRSingU0oZ5x0oAcFp8V6tuatW7dADU2qTJO1KNamJAEkwBvQA1FNK7jrSfG6qek6/Ia0C4lxJ3JVJVfLc+p/KgrwKRPOol1CzZLx3D/wDNHyb9Kv4bEI4lGVvQg1zvKxPwH30plrEZWEEo3Ll8jS1qV5JeM6FxrHDD2GvZc2XLpOUeJguZmg5UEyzQYAJgxWUv/wARFCZhhmY93bbQvlNx7yWjbX+XnaFcXQQksuy0Y4F2gLRbuxJ0Vuvk3n51oprRFqXKKNUY2525WFAsrmZSTmvALb//ABY724qsEQ/SPiAP93znTU4S93lu3cEeNQ3hbMNQDo31h0POvMdjVtCTz2A3NBLnHcQ3wWhHuaHJLsErNCaVCOG8dDnLcXI33f0owRVk76IPKD8Z7Q2MP8b+LoN697T8SNiySvxscqjzOkj5j5iuVcXust1knxiMz8ySA0KfqqJjTU+lZtRqPTXBs0mkeeRt1/iDanW04Xr+xWi4VxmziBNtpPNToflXIsDxG5bacxZTurksCOY1mD99aNbaFRisISjKRnQHVTy9j+frSMOrcuzTqdB6Svx7/wCzpEU28Aql2ZVUbljAHqToKg4XjO+tLcHMa+o3qXieDS/ZNpyQrZScuh8LBtDy2rfdq0ctquCC7ctgEm7aAhTJcAQ3wn31jrTAUMgXbRg5YzjRpAynzkgR50M/3KwveM+ZwrZA1sEBStsILaCBmCqFPP8A4jzvUFzsHgyLil7uW65dgGgiX7zIrRKoDMAERmYiCSamyA1aw+f4XttoG8LT4WnK2nIwYPkagxNkqSDuOlM4TwO1YvnEd/cd2ti22YKAVVbaroqCI7skAaTduaa6Wce4LEjbT8KAKgSvQtIUqkg8Ipk05m601qAFSpmalQAKVZ5VIiuOQ+dK2fKrCUEjLdyPX0qdXPSmNTkubaaGgCXvPI0R7RcRv2bSGxbzkzP8t7uykquW3qM5AXOdFmTO1DzUy3mj4m+ZqABo7UcQkg4EiDc1yuwyg4oIRGpb+TblY8WcZfjWLPDu0ONa/btvhSbTsF74W3T/APYJdrbmbastu3EklS0H4lNEbV0xOY/M1Mtw9T86KAn4gPEPQfiaH8RJIy8hv61aDSRPWmX0E68zVMjpEx7BP+zzGaCRziidnhaEgmDA2P4zVy0oAEFq9NyP1rGkvI2/YhuYJTuobofL9ap47hNpoUCIg6gnTn7waLC4D614bmsVMlFqiE2YvH8P7ltD4DqBzH7mtbwPGd5aE/Euh8+hqvjMMNysiDIPOTtryqrwZ4NyBA1gHTYwPuNWwNxlQT5VljFwbmZjtsIkR+VPLlgPD7bTA2PQxFeX8t2yWGXmDmmFOkzGo1HlVC1iQDs5zKGTIDlg+HLqT0zSDOtL1Danz0XxpNE2Ma2QJG/1uY8jy/0NGME5KCd6o4Ai4ok5tSQI2H1Z84g+9WcHdDFguoXSepG/36e1P027bbYvJV8ALtQ04jDKdpP42/37VzvtCv8AabxO/eN+On7muh9tMM2VbiiWQz+RHyJrOY3h1vHDvrVxVukQ6t4QzARv9VuoPSs+txSlyjp/DM8Mb+YxvehdP2K0XYu8TddB8D2mzabRsT01/GvLXYnFFoZAg+0zrAHsSfuow9ixgrfdW27y9d8Jb7Q3yqOS9T9/KseHDLcpVR0dXqsTxuKad+xpex/9x/mMfIUZvXAoljAqjwGwUtKDvEn1O5+dDsbjO8uHXwqSo9tzWn4hrf6LTqVXLpfU4GPH6uR+xcu8RY/AI9arPxC4N4I6RH31YsXEUSDqdDP4xQ/iGJXWNBXms+t1UYrJ63zP/FdGyGODe3bwEMLjFuKSJEaEHkatYKyGYg6iPzFZvs3i8z3l5eE/+VaLDXsjTE6RFev0WaWbTxnLtrk5+aChNxRUxvEsPbuC13V1mN5bPhiAWtd9mMuPCF3O88qE4ftngbgBtWr9wm2lzKMgIDrdcqS1wKGRbTFhPMRmo7f7lnzvhrTPIOYqpMropzFZkA6dKYyYcjKcLZK+HQoseGcumXlJjpJrUKIOCcXwmLuNbtrczJnJzeHRLht5hrJDEGD5EGCCB7jUC3GUbDb5Vet4pEOZbKK2skQD4mLnUDmxLHzJNUcU4di2xNAEUV5XnvSqQB1vfnrVkCo0NWHxVm33Iuh4vFxnBUImUqPGSdJzadYPOAQD1BSKwRQzC9qMJctC6lrEMMiuYysVLXjYVDlkZywkKDqDpMECa52kw2a4vdX5tMynxW1EoLzOAzMBIFljG/iXziLAIPSsuRyJFecE4phsU91LQuhrWec4AkJduWZHMgtbaD5EaEECUPAn0/f5+1AE1m6P6VJ34rO9peNphk7wsSCQMqkEkxpE8tPLbfU1R7M9qFxLeIkBQIG2swC0bk6eWp9quauhqwycd66NeuIAZdeY/GiV5QNW2rPY5gFJo1wvGC/ZDc9mH+Ib/r70TVoouCviC2YBJy8ztHXTnyp5xMaHXnAG45VcS22Ugweh2kcgaZh8Mo0MHpvodzFc9Y5bhu5UNtYgGcqnrXjKCJO8Rm/f4VPcWBCmJ2k8qro5QhQpYQdRyq744kQv2Je7MQfh+dUsHYCF9CJJ313Iq93xgnX1gewE71Vv4iHCTLRLep2/P5inYo8lWzPcRe/hbpu2RnRvjQ7N5jofOmWe1+Gks1q8jGJCkEaepH4Ub4xxGzZtZr7BV2139AOZiuWcb7ZveJXB2VtqP+I6hm9pED7/AGq+RpcFoKzeX+0Fy+MtpRh7P1rjEAkdAdh661Zw3arh+HUIcVa06NP4VxK7hr95x3jXbrHYsWj2HSpzwq4uWbcZtvDE+QnWahSlQOMTtT9sOH3RH0m3HnI++KznEuzIuMb2DvgMdyjSD6gVzb6CxAgwTt69JGk+VS8O4PeNlsVausuR2QlfqlJBJjWJ0nzq3MlyRe18GzHDOJnwl4HXT5/DNaLsz2TNtu9usXuHcnX2E1huyf8AEfEpAvReQHKSdSCND4t/nNdd4Nxe1iUD2mnqOY9R+dRGEUyZZJNF19FPpWAvY3umM7Ekit5in8JrlHHg1tiVQkTsZP51zviujlqYxS6VjtJkjBuw3c4uKD4/i06TJOwrM4nGltArL/nP6VNwnhdy8wEeHn5+p3NcrT/Bql8xtnqElwbzsevgZifE5B9ANgPv+daehPB8HkWOW1FRXqcWNY4KMekcmcnJtsRfWvIpuWTAE1YFl4+BvkaYUK93bSobp0mrjYZ/st8jUdzDsBJUgeYoApgmlXpmlQAMRmB2JHlRS1jgEAawj5cxGcAxmEEAQYkaVRtPrHOrK0AErfE1MnuUloLabldROmsculMvcQtmQbFsyQTIBkglgTpuGYn1JNU5phooAivFN4sosyCRvqSTy6kn1JqsLc9fnVe2auWqAOe9uOE33hLQY+MvJkmNCYLHz38996d2M7PG2rMt0N9uNMrCCv1uW8f6DfXwQCZWRomk6kR7GTGnKqV/EWsPDXblu0kbTqzTOmkkanQUrYk7NX9RL09h5iF/l8/Rtx1nr60H4fxhsJdzRmtto6/mPMVaxfG1uD+VYxDgbNkNsH3YiRQTHXnb4sO6/wCZW+5ZqXJGejptnFLfti5YdSDz/IjcGpLTCSMwnSQFjlXJeH4q7ZfNZdkY/VPhzeWRvirT4fty8ResKx6qcp+Rn8aVJJuyyTNqinQkzOwI8qdbtiNDt0PnqKxr9vLKgEYe7I2GYfrQbiv8QcQ4y2UW1PP4m9p0HyqsYJdk0zdcb4wlkAfFcPwJz9W6CsxiuKrh7b4i8ZO8c2Y8hQrgVkmXdizHVmYyfcmsZ2q4scTihbEmzbOUDrHxEnUciP8AWrTntXHbL48e589Imu3L3ErpvX2IsgwqqdhOwPLbfnWyweHtWhFmyJEa6sRynkv3Vm+CcXw9t1tnMigCSRIMRAkEHN0011rRPgbh8eFxZsq2sZVcTv5MN/SlxdFpKy0Ld2ctu2hKiRm7sbRtAkHas/xviuLRspw2s/HlzgA75cuhOv8ASrPCcFxFbrG7eR40EKpVgdYlQGVtOfXnWhF0/EQSZ+XnHoflUpvyVkkc4vX7eHuWrzu163cQMr7LausCQCg0yyI6jeo/4fcbBuXLDqRYvZyVOuV2Oo5SAZFUEv2cPfu28UJw94uIJzEFHMFI+HQrpGvnpVLimBbA3rbo/fWmPgYamPs3FGoYAH2FMkpKL2/YhOLkr+4XwnDHXF3rVkqQ9vvFDAkNkKqwmZDFWnc/DRrgeOuYa4GVWtNzQz7weY8jG1YbtPx9lxaXbDQQnI/bJJBPWI+dansv2/W4oTEotwRGu8HkSd6pCU9qk/YtJRtxR2nhfEExFoON+Y6Gq+K4WH3FYXsrxhbONazbYmy0MmYzlBjNbLcwJkHpFdOcwJnQan0p8XuViWqdGN4nwvD2FNy4oAHluegrGYntRduubWEt5RpJAJInaSPwopxzEvjsQ4Cs1mzPhUTMbgRWx4RwRLFowqoTAEbgbD31pDbm3XC/k1cYkr5l/BzxODcTLeK7BKlkPeOQcsTrHhOuxqHhvarH2C3epcZUMN3itA9LkffJ9K6M4dbIRnbMBlJEalmhczRpvQrGWmxSNh3GVSDrtyIMj1Mj0qNkV1aZKzyf9yTQX7Lcct4oqyGDIzKd1P5joan4rwzHm7ee3cm0zIVt9+1ssotspRXVP5PjKvIDE5SCYbw8j4b3/Dr6sx1UgNGzqeY8iB7EV2C1i8yhgxIIkHqDsadjm5cS7QnPiUalHpg7EcI4s9ogYhVcW3AfvCC1y5a0LIFKpkuREFgQZ0iKP27F1MMy3mlsxI8RfKheUUuQCxAjUj3O5qG4ep+dMdz1NNozkU0qVKpAE2LQ31nzNWrbmYquvSrOWaAJSa8moyDty/CktgefqdaAHi1JkGPvq2tkkfEZ/fSqllSpAGwG9RcRxRYiym5+PloZhQeUwSTyUHmRUNge4rGPcOTDwoHxXiM0HYi0v1m38R0HnUNnhdmzNxtX53LhzMfVjt6CBVy46WLcnYaADSTyAH7is3euvebMx9ByFZs2ZQ+o7HjcghiuOLsilvPYUMvYtm3QVYFgCmstc6epmzXHFFFB4OhBAP8AmB9RpUd200SIYdCfwO6/h5DeiBWons8xoaI55ImWJMGBQ8xMjcHceR/fMHYg1Y4bwolpIp72STntiLi8vtDfL57mOhJ5E1qeBXEv2Uurpm3X7LDQr7GuhhkpqzLNOPAJ41dFjD3HAE5SAfM6D8qxfZTgwe3duHnFserEFiPaK1/8Rliwqjmdf37VBgLQsYSzaGjOvek9J1HuRA9BS8jvL9BseMX1MP2p4YbaoBq7sQFjeBOnXlXnCuIYy0inJ3tsnLK6lDzUqdmG3tW+svbmCAw0jNrM76/KrqcJw9yXQAXBoAT4XKmQCPhMHadR1FTFplLoz/AOO3M03CydMwKEjyH7mjHEuMKqlnaAFLanaP6VHZuWQxS9ba3J1JEgE/h+4qpjuxNm4DD5s0kSX06EBiRv0q6Kte5zbtLhBfs/TUdiQ7Z7TR4c21xIiFMAnzoXwx8RaS3iQGC5zkfNEsA05RMnSQSBzojjMBdw5uYe7ILACBJGo0ZTGoGs+hrSdr71s8Ow6II7kTA2GTT3nQmj1OKZZQV2hnaUWsUEvWrSi7cykhWK95IHgYrBnWJ01jzrFY3DIe7u2rLWUeQMzkgsujZSdZ5R5VLa4iVUJJgeJGG4Ezv5VpuxeItiziQcpdrZKyubkQw8pIQz/h8qiEpQg3LwE0pzSiX+w2Bck3GnQQPU11nFY0/Qsw3gD7/6UMwGBQWlKKAGUED1E1JfU/RHA3UlgP8ApIMfjWvbUeDMpfNyBP4bSAGBkOz5h6CZ+7762n0vNmOXRWCrpozbyOoG3rPSuadjsYUa5aUwyN3ieaxB9fDBj1roF/Gqqq2IaTOZUTTbmf3zrHjdQr2NmoV5W/ci4+cqW0n47qljHJJaPSVA96tYCyqq1ySS+4O2g5DludaHY3j1i4ADbuCJgwNzvGuv31ftXVyKZgAAiennTIyTfAmSaXJzj+IOJDXraBTGQsG5EZpAnyg/PzrZ9kmLYKyTyQD5aD7hWK7WY4uzJ3YGTwoVbNna4RoOhkbeRrecBsd3Yt2/soo9SBqfnUYreRsdmpYIx82EUFesK8GgpZ61GIZFKnGlQAIA1qZj0qW1xO1h8P3t22twG8Ek5fCMhYkzJI8J0AO8mACw8ftjhVyZrCeN76j4dBY0lswHxOQoy5hrM6GCwPZkedeo9Nu9rcOmXNhQCyzEKCCbTXgWV1Vlt5Vg3CAA2mwJqfhfafD3r62Po6gk5SQUYZpxAlY+NP7O/jH2lkDWIsBocCSdgJPpVDgali90jViY94LfKFT/ANPzq3xkQtwDSTl9mYL+dRcJaLCH7S5/dvEfvNVb5LIGcZvm5dyj4U09+Z/L2pW1AFVk1Yn1qZnri5puUmzoQjSSPXeoGavGeo81IHUSBqnQTVeIqe1QFEN9CpzDlVrsveFvF3LP1MQvfIOjro4Hrv7Ur6yKo2my4jAvzF42/a4sVr0s2pUZ88flsIfxFt/y0Pn+ED/5UN7RFle2B/ykj5R+taTtnhs9ojp+f9ctBOKW8+GsYkCcqBH8suk/PMPcVqyR/Ul9ELT/AE4/VnPrrY17hyKsBsqjUljoZPQDn66TRrF8Qewqpf7wZRLOgnIZJh0J2iBM7zptFrBcRTDEhx3rs5KrbmR0DEmBrroOvQU7F8NfFtmuX+6WdLaoQF5y0E5z5masqZV8DuGcftXHVBftXFIAI+sI28JJPsaJW8eLThSZVidACQsbmeW9c27RcEu2mgJcucwVUZfcLm/KncEe6TbBZ8zkoqksAEGsEdOk7CiUa5QJp9my/iLhhdw2cDxWj3ikff66TXKm4m5tm2x0IIHv+xXX+Jo72e6UG47LlUAAZmiNJ6+u1cY4twu7ZcrctspUwZG3rFNgr7FNtdD+KOMwaCFYKdBs0DNHUZgTHnRPsut4vNtSwYRLQoPUAn1qDAWbbjNdMW7ZM665zrkWPi2YyPtCtA3agqoWwvc29ATOUkCD8Ta767b1eSTVFU2nZ0XAdo2sWbSYi0FQBLedXzciFYrAgHKToSY5aidMV/lwOeb8q4ngC+LvrZWXzMCxjZd2JNdztpHh+yqj8/zq8W65KurOVcfwb4e6L1qQAZEfVPMem/zjaj/C+2di4s3863AAPAAZA+zIJHpRvjfC8wPQ1guJ8GynYRSJ4ne6JqhmTjtmrX5Rsv8AbuBUd5N5mI00LNB5DTw/dWd4r2puvcckLZw7IFVTrckEmVAPOefQVnPoIH1j869w+C1hQCfn+NU25Hxwi+7DHlW/qFeAr3t5WiFT4FOpk7ux5t+FdPwLQoFZPs1wrKATvWqtVoxxUVSM2XI5ytlsnSmA1GXpOaYLJc9KoDdXnXlBAT7HCbLSJ8fPyC1UftG/fXbKYW2cl63bYm6RK3C0OQtplzeGchaYIJiRNLhfF3sjKoWGaTImDEbg+VE14/d6L8j+tRQA7A9tmuG3/Zrad5AzPeIVQcn8gt3U/SRm1sRAynx6Ub7K8X+lI1w2RZKkKFmWjKrSRlGVTPh3lYOkwIDx270X5H9aeON3Oi/I/rRQAnjXw3fJgf8AtcH8qqcNb+z2x0QKfUDL+VW76580/Wmf80zQLDYsoGSCSCT8yc3/ALs3tFUkXiR7MRXlw06519j+RpjCuJkVNo6MHwRMa8mnxTslKGo8U1asioESrNuoBj7m1UbqTfwSjnfz+yLJ/GrhGYxXvBrfe48sPgwtvL/6tzf5LIrXpYXKzNnlUaNFxi3mQjqIoB2fuA95hn+G7MeTR41HTkw+dajGWpFYviNs27mfXcTG4I1DDzH3/KuhlT4kvAjE1Ti/IGbs82GuXhdfNJBtHQDL4hqvIzp7VWv8W7u4FjQmff8A1otxnGviroVUHeKgLwJz24/vEPQb6aiTvQziPDC+VlglZzKDrlkQw6kGPYmlWn10WcWnT7Clq+l5dWgddoPX0oZiL9uTn8RU+FmJEQY0POQCI8xRByGsrctjwmAw2gjT5c/WRQtsEmdFuKB3hAY7GM3iHuJ186m30Qorsd22x1zD20uWmIdWQj/uXT0jNUOH7T4LG28mKTI/210IPUHlvQDt/wAQm8F1NuGAUajMNBE9ATp51jMLdDXDJ0Y7xH9QY9abGG5WUc9ro1/aLsjZQB7dw3VJOqAAgRMldjy2g+tD+Ddljfu91aLMram4wjwdSATB5RO9R3cS9q3IvRHIyQ46KwmG6gwOh5Vs/wCEN17uLu3AmW3kiBsXJHL0H3VaCknyUm01aN12X7NWcGhIGoEux3MfvajnA2LPmP1mn+lCOLcRFy4LKaop8bciw2XzA/Grd3idrCKGvXBb5gfW9cvL1MCmtooosv8AHcdjUxASxYW5bIs7od2vol3NczQoFosRAY6SRA1FHifEjnnB24C+Ed2TLfyZAObUDNc3iYEbNQbF/wAXsOphJbzJ/wDqp/Glhf4rK5+Ef5bmvyK1TfEZ6GT2DmAxnErlxVODs2VlMxdSRC6XiGB5sHyabFCdyBbuYvF/27JhkzWyowoa0Qrj4SWcHxSdYAEKRqTIWPhna23fIC3SrH6rgAn0Ox9jNFji7n2jV1z0Laa7A2F4vxBmacGLYa4BaBQmLcWWJusGgNla50GZcomNYl4vxLKCcOJNsn+4YQ4uMsnxkhcgUgRmMyVXkUxPELoGjnby3qsvFb3NyPlU0QS2OI4s3bKmyAhuXVunuWnIGHdOGLBVBWSSZ10A3FTcb/vfYVXXil2Yzn7qjvXGYyxk0UB4GpU7L5ClUgCFXTz/ADqxbOlVnTUHkKnVTG8GgCypp5cVVQkc59qjLGaALQfWg+OtfzM32tP820HyaB7gdaJqNIOs1S4goggxVZIsmVVQ6yPIj98xUboV8wefX+vlUlrGr8N0kEbXBr6B+Z9fnV0WoEmCp+ssMp9QPx3rDnwbuUaceWuAeKcBVh8IvIx6Qfx1H3036PH1vub9KwPHNeDUpxYxVqRByAk00AcyT5f60zEY0r4UXM52Uf8AyPIVaGCUmVnljFHvEcZ3CDKM95zltqObfoNyaOdmeHDDWIY+IkvcckDM7akyeXL2rJDE9zd0H0jG3Boo+G0vTyH70nU3geypukXMfea624tqSqL5ACCfu966eLGsa5MM5ub4DOM7SYNdGxCA9JmguK4thbuiXkY9K1GG4ZhrQi3YtqP8KAH30k0sXwvC3RD2UYf4kB/EGmucGVSmjCWr5ssHQ6AmCIlSd8pPXmp0PlvRpcFhsYuYEWrvMp8JbzTSD5aE+dV+M9icozYO4bTD6pl06xlMke23Q1kbOOcXe6uqbOIA5bOv2kP1lMba/jC3jXcfuhiyvqX2YbxXZnF4Zmfw3bLKe8CbsIMEofreYmqHFMARbUo4yfE2Y5SAYiZ2Mb+nnRTh/bG/b8LhbgH+U+v+kCpsT2iwN9ib1m4jMBJVVMxO8HXfpVXHjgsm7BvG+xBx3DbBsyLiS6zEnMPECfOJoJ2d/hO858QSv+CBM9S0n7q3GB7U4GwsIbhI5hGEjeCCY0JNVMd/ERdRasmetwgf+1Zn506LVCZJ2CG/hVbkt9Ia2nM6aD1NeXuI2cLb+jYGTOj3ju3Ihf1qlxPjl/E/3jkjkoEL8ufvV3sxwfNdFy4PAoLt6KJj3296luwSrsfxXjC8NwymM+KuibanXID9dh16Tt6xXOr2FxOLuC5dLMWOsnmeYFEMXxT6Ri7mJvHwl8q9FGw9vw0rVcX4iTbtCzh7eS2Q7lTDXBsFU6k75vYb1z82oe7aj0Wj0cYQUpK2/wAFLDfw8W9D5+7UgDbQtz189Peay3Euy6WrjJ3m1xkBmFGUxMxp7nlWiXieKxF4XTiEUD4bSt8AGwyx85qtjMClu59IueOAc6vEMDqSs8/KkxzNOrNEtJKVylQFtY04e4LZuLeT7Stmy+U11fsj2hLBbd1swMZHO+uwY8x0NYni6Yhra3e4yYcqGWEQeA6guRtoecVa7JXbbAIp8RBMehEmekmtePLUkjBqdGnick06OqXl67UOdI6nWrOBul7Qn4hofbnUVzTnNbzgsYB91T1DaOtXFWgBClXmY9KVAAiJqa23LppUVk9amQRQA+fKq7jWelW8ulQuk0AOWm37IYbV7b/ftU4EihkozuMwI6D0qtZdrfwkj8D6jY1oMWqqCzEAASSazGI4qruLdm21xz7adddhWTPmhi5kxsIuRfGNn4lE9R+4qVL6/wCL3j8qzWN4qLRhr9ktzRDmg9CQuWf81WuFcWS7ERJ0BG3vOoNJx5o5FaX4LuDXn8h1sR9kRVPi3EPo9rMom45yW1icznb2H6davWMPrQ5bHfcQI3XC2x//AEubH5f+IrVFN99CpUuuwv2U4MLCSxzX7mty4YktvEnkOnvWrwlgQCYM9fPy9ai4baCrEk9dNTO23v0q6p6TPmOX51R8u2WXCpEyWwOW33a0nQbx+HzqNLgOpBEew+7869S8GErr67TFHAcjXXp5df31rJdt+zi4q1K+G4hzJc5q/Iz9nQAj33Fa5mB5EeoA09ev6VVxtjMumuwP9dfMfKhOuUDSapnIeHO15czLF22xS6vRhufQ7/OnYi1pMUfbAi1xRAuiYy0QdP8AiWtQf+2B7mjt3g6/XQRry3INNkvJSMvBzi5ZJ5VJhuGsx0FX+M8as2nK20DkaEj4QegO5/ChlntbfB0CqP8AoH41k9eKfI/Y6Nbwns4dC1HcRg8li/H/ACiB7kTQbs123DEJfUD/ABpyHVl106kbdIk1sXylwsyLikeuzD8PvrVCUZr5RXKkrODYSywUp9HdwxmQpIMc9tBpVm3jxbGUnLAHhOkUY4vireHY4U5zctsFmDqOW+86GZqpirK4tCqWmD24jNEnzEcq5E1b+ZHtMMlsuNFZ+D2rxF3vMrwWKrl1HKZ+tpsNdaJNhrKIJbvLpMZI7xwNNQu4GvLoan+hYMsiWVF3whmYIQq5hoMx3OukaaUFxobC3A+HJDtmU29dVIIDT5afMVG22otk70ouUQ3jbi2wvdh1YIuZGJg66mDoswdI0mpux/DrRxN17Cnu40YnQFiSFA5QAfurO8LsYl3QssBlObM0HTWMsb8/nXSewnC2AuXTorkBBEHKsyzdSTPsPOn6eMvUoxfEJRhgdvnoMWkyD1qsUCzGs71e4lAIXyJPvoPwNUia655N9nqCrVs6VXQVYQUAexSpUqAAtsg7zE8waP8Aaa5h8HbRzaU5mKy9021EKzQXM6nLlURqxA0oMh6UZXj93mE+R/WhkAf/AHmwoUsMOcqNcW4O8Ja2Uu3bKKybhndLYC8u+G8azpxmwbFy81m2ht4hsO2bEEIjIxUteuR/LWRpofiXrRIcfu8wunlv99PTjd0j6nyP61HIFHs1xXDYp+77jumKLcVXfxEFVZhkmfDmEx1HWoXuQxgEwSNuU0X/ANs3ei/I/rQ5k3b39KCUY3tjxLNdW1rkQZ3HUgZo+UfOufvj3zZQxBuBixGk6aifetv2ptAXrhbTOog/4WTuyfaCY8qxFvhr3LoVRDqdJOh6rPmK5OpilJyl+/8Aw1Y+qRTOFnbWr/Zu4bd9ROjnL78iPer+O4EbYzFwgImDM+kKCCf3pQ7glstiLZIMBhE+sknzgHSlYsu/mLLyjXZ2rDWCQpgagE0N4HZC4rGE6fzbesxpkB39zR3AnwDTlQdoTGXddL1pWH/VaJVvfK6/I12UuDE+0abDwQDv67xyg+VPutOoYyPszG+28nY1Vwjh7aEwxI1JjRtAfvmB99Py76ALzWJnod9uY2rO+BxMLkkbpPp+GtSF9djPnpP5CqWXaMzdAQCANyJAg9N+lLIdOUHlpAHQbeWlAF9rh/cH89R51Vu3hBOs9PfQTBnpHlUXeuWOkLGhOok+2w6j8qlvXFCkkmd95DN8OnTWOQ2o7DozPaNIxPDT9b6Qenwlddvar3b3GmxhYUnM5yA8wDqxB65QRPU1Det97xLDpuMLba4x5BrnhQesIT70u3dg3BbG+rfgD+ANMzvbibXsLxq5/c5lhsHm2G37ir+O4SYMiJ19JrTcD4VMbbyevSR5VpeJcLRkgaHnXkJ6ie7jwdmoKkzj+GQqRBiDofMRW74PxRls5edoq1vyV9QvoGVh6QOVD8bwWG0Gn9dTRPA4bKCCJC2kU/8AVmuN+f312fh+VymvoYtRBJBbjvALWPtrirIXv1EamNRujR6mD5iufY/gWJUucQO5VFzKqtOc6iAw315edaLC8Vu4K5nTxIfjQ7MPI8iORrccL4pg8blZchuLrlcDOp8gfxGldPJgU3a4YzS/EJ4FtfKOW8C4iVwr2ltkHwm3nggNrmnYhZkxVOxgHN2XvBhdM5gQoLGBlLRCgb+k12DiHZLC3iS9lCW1Jy7+tKz2TwarlFi3G+350l6STfDNcfisIu1FmK7PdnjiCVck20MM6mJK8lPrBmuhi2lq3yVEHyAqPGY7D4S2M7JaRRoo09lUan2rnvHO1bYtsiApZB0B3Y9W/IVpw4Y4lS7Odq9ZPUyt9eEHVxvfOz7SdB0XYCpgKG8IGlEz5U8xk6LU4FMs1LFBJHSr2lQAGC9DFP18/aqmFLZiGO1XVagqKMwINPsXIgDUciKiLAifvFOwxA06UAXRNOzGoLdwGpTcEUEozna7ALcUEnUbfnp8qzOEshVIdM6jZlkkeo+Ie8e8CtrxKyGmZgafPpWU4rgspJFZM+Fz6GwnQFx+FNxtBcgczoPdjpVvg+AyuCAD6flP416tst7fdXQeCYS1b4eb5w63rinQQZaWCgaAnSelJ0+lcHbLZMtomwd1suoMUO4upYoUMOrBlJ2nYq3kwJWeWaeVXsD2lLkD6Hbtjw/FcbxZrNi7ltZbRDsDdYEGIyDqctvFC3f4cMR3So7qphTOWWAIn5g1vEGWscYbD3c6gm3c0cHWMp1leTDUEVt8NeW4gdXBABlgdPUMPMR7Hzrmz3xLK+mYiWJ0J2BJ5MNNeY32FSfQb1lw1pmUaHqJHltzIkdarKHlExl4Z0vv1BgiDzJgASTz6Ux7amNZAjSRA15idOVYax2mxKwHCXCAZIldDvJA6Uj2kxJZcqooMzu0zz3AnSl7WXs2GLvJbRnuGAvxGZ3Om28/fPOgd/jCsGuEZLafCoGrmYGnN20AXlNBzYu3WD3XZioiSBEeQgAAdamRlLALqF0XoD/h6n/F8upvGFcsrKfhBzstZZVe5cjvbrZ38uSoD0VQB7TzpcfbYgagzVrBmKg4iskVaSTVMiPBPw3IQHiBvqNP6UVJSJ09d6D4G/l0q9iMYoAgLPpXElpIpujZucgRxMyZUerch+p6AVB3MJoNDrPUnT8AKJ4DEF8Rbkzrp8jTFxnF+8YdymQMApOUZwlxUYsQTlFxXLggEqLR0kgVu0emjiTa7E5sjlwZDi9mQaymKtFTIkEa1117/FDbLZQrg3YRQjAxaZrfiMEg3QqzpIOw5ScUxnEkSybFkXCbea6GKyrIVJQHwyXBYAwACmsTW2hO45hhe02NQAJiLsdCc3/kDUl/tZjmENiLg9IX71Are43GcZUXAlpLhCuEaFBLr9JyNBaCrZbGmhBcdTA/+JodsNhC855bMD1yidgPwFRRKZzm9dZ2zMxZjzYkn5mt1/Cq1/aWJ/5Tf+SVkMLgix2rZdm7b2jNtsrRlJjloY19BQgZqcXisejgKiupuOB/K3Aa2EVjnGUMrXD3kEDINORGDjfF+7P9iXvAqhQAIZwxdzq4CqbeVACZDltwBJJeJ3vtn5D9KnTiVyYLH5D9KtRQqYzH8SU3DbtKy527oG3qQEstbR/GMoZnuqbn1e6GmtGeN/V9/wAqqtxC59oz7VDexLP8RkipJITXleEV7UkgBHnWpJ1pUqCo9R8vWp7YFe0qAHAzXiMCP3yrylQShW0E60rtpW3E0qVBJTHCrWYaQOX9aNYPij2FCKqlNTznX3r2lUEF3/bznZV+/wDWqnEOLNdtm2QsGJgHkQevlSpUAZPiXDwaGYbE3rOiOQv2TDD2B29orylUEl5e0BHx4ayx6gZT89TS/wB4T/w8PZQ9YzfpSpUWw2ohttevt/MckDYaAf8AaK0fDuHBVEgE7+/WlSqUAQCe3pUGMWlSqGCB1y4wn7qrXMSZEzSpVnlFWOT4LOFxLAggkEbGjWF4ldjW4xmlSpsVwKkWPp9wj4yKqX8Zf5XW+6lSphUG3+IYkafSH+7n7VTxlu7ejvbjXADInlO9KlUEnmF4YM+w8P40Xs2gu3PelSqUB6xnTarNs86VKpAfceoBo25kivKVBBIQev3V7SpUAf/Z" alt="Paella Valenciana">
+            </div>
+        </section>
+
+        <a class="back" href="spain-map.html">⬅️ Volver al mapa</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Pollo al chilindrón — Zaragoza</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa726 25%, #ffeb3b 50%, #4caf50 75%, #2196f3 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            padding: 30px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 L0,100 Z" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/></svg>');
+            background-size: 20px 20px;
+            z-index: -1;
+        }
+        
+        .card {
+            max-width: 900px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            color: #333;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.5s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #ffa726, #ffeb3b, #4caf50, #2196f3);
+        }
+        
+        h1 {
+            color: #7a4ea6;
+            margin-bottom: 5px;
+            font-size: 2.5rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sub {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 300;
+        }
+        
+        .hero-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 25px 0;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .hero-container:hover .hero {
+            transform: scale(1.05);
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: white;
+        }
+        
+        section {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        section:hover {
+            transform: translateX(5px);
+        }
+        
+        h3 {
+            color: #7a4ea6;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        h3::before {
+            content: '';
+            display: inline-block;
+            width: 10px;
+            height: 30px;
+            background: #7a4ea6;
+            margin-right: 10px;
+            border-radius: 5px;
+        }
+        
+        a.back {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 30px;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #7a4ea6, #5a2d8a);
+            color: #fff;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(122, 78, 166, 0.4);
+        }
+        
+        a.back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(122, 78, 166, 0.6);
+            background: linear-gradient(135deg, #5a2d8a, #7a4ea6);
+        }
+        
+        ul {
+            padding-left: 20px;
+            list-style-type: none;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        li::before {
+            content: '🍗';
+            position: absolute;
+            left: 0;
+        }
+        
+        .image-gallery {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .image-gallery img {
+            width: 32%;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .image-gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .fun-fact {
+            background: linear-gradient(135deg, #f0e6ff, #e1d0ff);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-left: 5px solid #7a4ea6;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .fun-fact::before {
+            content: '💡';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2rem;
+            opacity: 0.2;
+        }
+        
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        .additional-dishes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .dish-card {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dish-card h4 {
+            color: #7a4ea6;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .dish-card h4::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #7a4ea6;
+            margin-right: 8px;
+            border-radius: 50%;
+        }
+        
+        .zaragoza-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .zaragoza-gallery img {
+            width: 100%;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .zaragoza-gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-1000px) rotate(720deg); }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .image-gallery {
+                flex-direction: column;
+            }
+            
+            .image-gallery img {
+                width: 100%;
+            }
+            
+            .hero-container {
+                height: 250px;
+            }
+            
+            .additional-dishes {
+                grid-template-columns: 1fr;
+            }
+            
+            .zaragoza-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-element" style="width: 50px; height: 50px; top: 10%; left: 5%; animation-delay: 0s;"></div>
+        <div class="floating-element" style="width: 30px; height: 30px; top: 20%; left: 80%; animation-delay: 2s;"></div>
+        <div class="floating-element" style="width: 70px; height: 70px; top: 50%; left: 10%; animation-delay: 4s;"></div>
+        <div class="floating-element" style="width: 40px; height: 40px; top: 70%; left: 70%; animation-delay: 6s;"></div>
+        <div class="floating-element" style="width: 60px; height: 60px; top: 30%; left: 60%; animation-delay: 8s;"></div>
+    </div>
+    
+    <div class="card">
+        <h1>🍗 Pollo al chilindrón</h1>
+        <div class="sub">Aragón — Guiso con pimientos</div>
+        
+        <div class="hero-container">
+            <img class="hero" src="https://i.ytimg.com/vi/PMpuNYFj9cI/maxresdefault.jpg" alt="Pollo al chilindrón">
+            <div class="hero-overlay">
+                <h2>El sabor de la tierra aragonesa</h2>
+            </div>
+        </div>
+
+        <section>
+            <h3>🗺️ Historia culinaria de Zaragoza</h3>
+            <p>La gastronomía zaragozana surgió de su ubicación geográfica, entre las influencias mediterránea y aragonesa. Los platos evolucionaron para conservar los productos de temporada y la carne se desarrolló bajo las limitaciones de la geografía del interior.</p>
+        </section>
+
+        <section>
+            <h3>🕰️ Historia y origen del Pollo al Chilindrón</h3>
+            <p>Plato tradicional del interior peninsular; receta campesina que se popularizó por su sencillez y la conservación de ingredientes como pimientos y jamón.</p>
+        </section>
+
+        <section>
+            <h3>👨‍🍳 Quién lo creó y su evolución</h3>
+            <p>Receta de origen popular en cocinas rurales; cada casa añadió su toque (vino, jamón, distintos pimientos).</p>
+            <p>Como la mayoría de la comida tradicional española, platos como el bacalao ajoarriero nacieron de la necesidad y la adaptación de los cocineros locales, sin que se atribuya su invención a un único creador.</p>
+        </section>
+
+        <section>
+            <h3>🍅 Ingredientes</h3>
+            <ul>
+                <li>Pollo troceado</li>
+                <li>Pimientos rojos</li>
+                <li>Tomate</li>
+                <li>Jamón serrano</li>
+                <li>Cebolla y ajo</li>
+            </ul>
+            <p style="margin-top: 10px;"><strong>Ingredientes de la cocina zaragozana:</strong> Bacalao, ajo, pimientos, tomates, patatas, embutidos (jamón de Teruel, chorizo), pan.</p>
+        </section>
+
+        <section>
+            <h3>🔥 Preparación</h3>
+            <p>Dorar pollo, preparar salsa con pimiento, tomate y jamón, reincorporar pollo y cocinar a fuego lento hasta ternura.</p>
+        </section>
+
+        <section>
+            <h3>🍽️ Platos emblemáticos de Zaragoza</h3>
+            <div class="additional-dishes">
+                <div class="dish-card">
+                    <h4>Migas a la Pastora</h4>
+                    <p>Las migas a la pastora son una especialidad tradicional de Aragón. Consisten en pan rallado frito mezclado con ajo, chorizo y uvas, creando un plato sabroso y reconfortante que refleja la tradición pastoril de la región.</p>
+                    
+                    <div class="zaragoza-gallery">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVZZ0yd9Z3agiwhd20_m_0krtiDD8mOOOxXw&s" alt="Migas a la pastora">
+                        
+                    </div>
+                </div>
+                
+                <div class="dish-card">
+                    <h4>Bacalao Ajoarriero</h4>
+                    <p>El bacalao ajoarriero es un plato tradicional que nació de la necesidad y la adaptación de los cocineros locales. Esta preparación de bacalao con ajo, pimientos y tomates representa perfectamente la cocina de aprovechamiento aragonesa.</p>
+                    
+                    <div class="zaragoza-gallery">
+    
+                        <img src="https://assets.tmecosys.cn/image/upload/t_web_rdp_recipe_584x480_1_5x/img/recipe/ras/Assets/E79F8A0B-AC26-476E-8B62-4227CE9EC1BA/Derivates/7c40b97f-740d-45d1-9ea1-cb9a9da00b30.jpg" alt="Bacalao ajoarriero">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="fun-fact">
+                <strong>Dato curioso:</strong> Zaragoza celebra las torrijas, un postre similar a las tostadas francesas, como uno de los platos más destacados de la Semana Santa, que simboliza la rica tradición culinaria de la ciudad.
+            </div>
+        </section>
+
+        <section>
+            <h3>📸 Fotos del Pollo al Chilindrón</h3>
+            <div class="image-gallery">
+                <img src="https://www.cocinacaserayfacil.net/wp-content/uploads/2019/01/Pollo-al-chilindron.jpg">
+                <img src="https://www.telegraph.co.uk/content/dam/eip/spanish-tourism/aragon/spain-header-matarrana-region-getty.jpg?imwidth=640" alt="Pollo al chilindrón">
+            
+            </div>
+        </section>
+
+        <a class="back" href="spain-map.html">⬅️ Volver al mapa</a>
+    </div>
+</body>
+</html>
